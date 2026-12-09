@@ -1,0 +1,590 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Home Assistant configuration.yaml — 常用配置",
+  "description": "非官方基础 Schema。允许未知集成和字段；不解析 !include 文件、不校验 Jinja 或实体是否存在。完整校验请使用 Home Assistant。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "default_config": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "启用默认集成",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "homeassistant": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Home Assistant 基础设置",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "家庭名称"
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "elevation": {
+          "type": "number"
+        },
+        "time_zone": {
+          "type": "string",
+          "description": "IANA 时区，如 Asia/Shanghai"
+        },
+        "unit_system": {
+          "enum": [
+            "metric",
+            "us_customary"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "description": "货币代码，如 CNY"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "internal_url": {
+          "type": "string",
+          "description": "内网 URL"
+        },
+        "external_url": {
+          "type": "string",
+          "description": "外网 URL"
+        },
+        "packages": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "配置包；仅检查其为映射",
+          "properties": {},
+          "additionalProperties": true
+        },
+        "customize": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "按实体 ID 自定义属性",
+          "properties": {},
+          "additionalProperties": true
+        },
+        "customize_domain": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "按域自定义属性",
+          "properties": {},
+          "additionalProperties": true
+        },
+        "customize_glob": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "按通配符自定义属性",
+          "properties": {},
+          "additionalProperties": true
+        },
+        "allowlist_external_dirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowlist_external_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "logger": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "日志配置",
+      "properties": {
+        "default": {
+          "$ref": "#/definitions/logLevel"
+        },
+        "logs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/logLevel"
+          }
+        },
+        "filters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "frontend": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "前端配置",
+      "properties": {
+        "themes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "主题名称到主题配置的映射",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "http": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "HTTP 配置。不同版本支持的 YAML 选项不同，请核对版本文档。",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "automation": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ],
+      "description": "自动化列表，或 !include 的路径。这里只校验基本结构。",
+      "items": {
+        "$ref": "#/definitions/automation"
+      }
+    },
+    "script": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ],
+      "description": "脚本名称到脚本配置的映射，或 !include 路径。",
+      "additionalProperties": {
+        "$ref": "#/definitions/script"
+      }
+    },
+    "scene": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ],
+      "description": "场景列表，或 !include 路径。",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "场景",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "场景 ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "icon": {
+            "type": "string",
+            "description": "图标"
+          },
+          "entities": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "实体状态映射",
+            "properties": {},
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "template": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ],
+      "description": "模板配置列表，或 !include 路径。",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "模板配置块；实体字段保持开放",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "sensor": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ],
+      "description": "支持 YAML 配置的传感器平台列表。",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "传感器平台配置",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "description": "平台名称"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "binary_sensor": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ],
+      "description": "支持 YAML 配置的二元传感器平台列表。",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "二元传感器平台配置",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "description": "平台名称"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "mqtt": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "MQTT YAML 实体配置；按当前版本文档配置。",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "recorder": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "历史记录配置",
+      "properties": {
+        "purge_keep_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "auto_purge": {
+          "type": "boolean"
+        },
+        "db_url": {
+          "type": "string",
+          "description": "数据库连接 URL，支持 !secret"
+        },
+        "include": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "包含过滤器",
+          "properties": {},
+          "additionalProperties": true
+        },
+        "exclude": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "排除过滤器",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "input_boolean": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "布尔辅助实体映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "input_number": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "数字辅助实体映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "input_select": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "选项辅助实体映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "input_text": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "文本辅助实体映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "input_datetime": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "日期时间辅助实体映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "timer": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "计时器映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "group": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "组配置",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "shell_command": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "命令名称到命令文本的映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "rest_command": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "REST 命令映射",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "homekit": {
+      "description": "HomeKit 配置；支持对象或列表。",
+      "type": [
+        "object",
+        "array",
+        "null"
+      ],
+      "additionalProperties": true
+    },
+    "lovelace": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "仪表盘配置",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "history": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "历史界面配置",
+      "properties": {},
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "logLevel": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "fatal",
+        "error",
+        "warning",
+        "warn",
+        "info",
+        "debug",
+        "notset"
+      ]
+    },
+    "automation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "自动化。触发器、条件和动作内部保持开放，以兼容版本及集成差异。",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "唯一 ID"
+        },
+        "alias": {
+          "type": "string",
+          "description": "显示名称"
+        },
+        "description": {
+          "type": "string",
+          "description": "说明"
+        },
+        "initial_state": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "single",
+            "restart",
+            "queued",
+            "parallel"
+          ]
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "variables": {
+          "type": "object"
+        },
+        "triggers": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "actions": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "trigger": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "condition": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "action": {
+          "type": [
+            "array",
+            "object"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "script": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "脚本配置",
+      "properties": {
+        "alias": {
+          "type": "string",
+          "description": "显示名称"
+        },
+        "description": {
+          "type": "string",
+          "description": "说明"
+        },
+        "icon": {
+          "type": "string",
+          "description": "图标"
+        },
+        "mode": {
+          "enum": [
+            "single",
+            "restart",
+            "queued",
+            "parallel"
+          ]
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "variables": {
+          "type": "object"
+        },
+        "fields": {
+          "type": "object"
+        },
+        "sequence": {
+          "type": [
+            "array",
+            "object"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
